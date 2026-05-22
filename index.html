@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GENERADOR DE IPS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h2>GENERADOR DE SUBREDES</h2>
+
+        <p>Unidad Educativa "Hispano America"</p>
+
+    </div>
+
+    <!-- LOGO -->
+
+    <center>
+
+        <img src="descarga.png" width="120">
+
+    </center>
+
+    <!-- CLASE IP -->
+
+    <div class="card">
+
+        <h3>Clase de IP</h3>
+
+        <button id="btnA" onclick="claseA()">
+            Clase A
+        </button>
+
+        <button id="btnB" onclick="claseB()">
+            Clase B
+        </button>
+
+        <button id="btnC" onclick="claseC()">
+            Clase C
+        </button>
+
+        <div id="indicador" class="indicador"></div>
+
+        <br><br>
+
+        Desde:
+        <input type="text" id="rango1" disabled>
+
+        Hasta:
+        <input type="text" id="rango2" disabled>
+
+    </div>
+
+    <br>
+
+    <!-- DIRECCION IP -->
+
+    <div class="card">
+
+        <h3>Dirección IP</h3>
+
+        <div class="ip-box">
+
+            <input type="text" id="n1" placeholder="0" disabled onkeypress="return soloNumeros(event)">
+
+            <span>.</span>
+
+            <input type="text" id="n2" placeholder="0" disabled onkeypress="return soloNumeros(event)">
+
+            <span>.</span>
+
+            <input type="text" id="n3" placeholder="0" disabled onkeypress="return soloNumeros(event)">
+
+            <span>.</span>
+
+            <input type="text" id="n4" placeholder="0" disabled onkeypress="return soloNumeros(event)">
+
+        </div>
+
+        <br>
+
+        <button id="btnValidar" onclick="validarIP()" disabled>
+            Validar IP
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- SUBREDES -->
+
+    <div class="card">
+
+        <h3>Subredes</h3>
+
+        <input type="text"
+        id="subredes"
+        placeholder="Cantidad"
+        disabled
+        onkeypress="return soloNumeros(event)">
+
+        <br><br>
+
+        <button id="btnCalcular" onclick="calcular()" disabled>
+            Calcular
+        </button>
+
+        <button onclick="limpiar()">
+            Limpiar
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- RESULTADO -->
+
+    <div class="card">
+
+        <h3>Resultado</h3>
+
+        <textarea id="resultado" rows="20" readonly></textarea>
+
+    </div>
+
+</div>
+
+<!-- AUTOR -->
+
+<div class="autor">
+
+    AUTOR: JEREMY FIALLOS <br>
+    CURSO: TERCERO "C" <br>
+    FIGURA PROFESIONAL: INFORMÁTICA
+
+</div>
+
+<script>
+
+let claseIP = "";
+
+// SOLO NUMEROS
+function soloNumeros(e){
+
+    let tecla = e.keyCode || e.which;
+
+    return (tecla >= 48 && tecla <= 57);
+}
+
+// INDICADOR
+function mostrarIndicador(texto, clase){
+
+    let ind = document.getElementById("indicador");
+
+    ind.style.display = "block";
+    ind.className = "indicador " + clase;
+    ind.innerHTML = texto;
+}
+
+// CLASE A
+function claseA(){
+
+    document.getElementById("rango1").value = "0.0.0.0";
+    document.getElementById("rango2").value = "127.255.255.255";
+
+    claseIP = "A";
+
+    bloquearClases();
+    habilitar();
+
+    mostrarIndicador("CLASE A", "claseA");
+}
+
+// CLASE B
+function claseB(){
+
+    document.getElementById("rango1").value = "128.0.0.0";
+    document.getElementById("rango2").value = "191.255.255.255";
+
+    claseIP = "B";
+
+    bloquearClases();
+    habilitar();
+
+    mostrarIndicador("CLASE B", "claseB");
+}
+
+// CLASE C
+function claseC(){
+
+    document.getElementById("rango1").value = "192.0.0.0";
+    document.getElementById("rango2").value = "223.255.255.255";
+
+    claseIP = "C";
+
+    bloquearClases();
+    habilitar();
+
+    mostrarIndicador("CLASE C", "claseC");
+}
+
+// BLOQUEAR
+function bloquearClases(){
+
+    document.getElementById("btnA").disabled = true;
+    document.getElementById("btnB").disabled = true;
+    document.getElementById("btnC").disabled = true;
+}
+
+// HABILITAR
+function habilitar(){
+
+    document.getElementById("n1").disabled = false;
+    document.getElementById("n2").disabled = false;
+    document.getElementById("n3").disabled = false;
+    document.getElementById("n4").disabled = false;
+
+    document.getElementById("btnValidar").disabled = false;
+}
+
+// VALIDAR
+function validarIP(){
+
+    let n1 = parseInt(document.getElementById("n1").value);
+    let n2 = parseInt(document.getElementById("n2").value);
+    let n3 = parseInt(document.getElementById("n3").value);
+    let n4 = parseInt(document.getElementById("n4").value);
+
+    if(isNaN(n1)||isNaN(n2)||isNaN(n3)||isNaN(n4)){
+        alert("Complete todos los campos");
+        return;
+    }
+
+    let ok = false;
+
+    if(claseIP=="A" && n1<=127) ok=true;
+    if(claseIP=="B" && n1>=128 && n1<=191) ok=true;
+    if(claseIP=="C" && n1>=192 && n1<=223) ok=true;
+
+    if(ok){
+
+        alert("IP válida");
+
+        document.getElementById("n1").disabled = true;
+        document.getElementById("n2").disabled = true;
+        document.getElementById("n3").disabled = true;
+        document.getElementById("n4").disabled = true;
+
+        document.getElementById("btnValidar").disabled = true;
+
+        document.getElementById("subredes").disabled = false;
+        document.getElementById("btnCalcular").disabled = false;
+    }
+}
+
+// CALCULAR
+function calcular(){
+
+    let n1 = parseInt(document.getElementById("n1").value);
+    let n2 = parseInt(document.getElementById("n2").value);
+    let n3 = parseInt(document.getElementById("n3").value);
+
+    let sub = parseInt(document.getElementById("subredes").value);
+
+    let salto = Math.floor(256 / sub);
+
+    let i = 0;
+    let c = 1;
+
+    let res = "";
+
+    while(c <= sub){
+
+        res += "SUBRED " + c + "\n";
+        res += "Red: " + n1+"."+n2+"."+n3+"."+i+"\n";
+        res += "Primera IP: " + n1+"."+n2+"."+n3+"."+(i+1)+"\n";
+        res += "Última IP: " + n1+"."+n2+"."+n3+"."+(i+salto-2)+"\n";
+        res += "Broadcast: " + n1+"."+n2+"."+n3+"."+(i+salto-1)+"\n";
+        res += "----------------------\n";
+
+        i += salto;
+        c++;
+    }
+
+    document.getElementById("resultado").value = res;
+}
+
+// LIMPIAR
+function limpiar(){
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
